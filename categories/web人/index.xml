@@ -13,7 +13,7 @@
         <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
         
         <guid>https://xxxxctfer.github.io/p/jmx%E6%80%BB%E7%BB%93/</guid>
-        <description>&lt;img src="https://xxxxctfer.github.io/images/Java/JMX/JMX16.png" alt="Featured image of post JMX总结" /&gt;&lt;p&gt;前面学习了一下JMX的机制，并且了解了一下简单的利用方法，今天我们来学习一下JMX机制下的各种漏洞利用。先写个目录记录一下&lt;/p&gt;
+        <description>&lt;img src="https://xxxxctfer.github.io/images/Java/JXM/JMX16.png" alt="Featured image of post JMX总结" /&gt;&lt;p&gt;前面学习了一下JMX的机制，并且了解了一下简单的利用方法，今天我们来学习一下JMX机制下的各种漏洞利用。先写个目录记录一下&lt;/p&gt;
 &lt;h1 id=&#34;目录&#34;&gt;目录
 &lt;/h1&gt;&lt;ol&gt;
 &lt;li&gt;&lt;code&gt;MLet&lt;/code&gt;的接口方法&lt;code&gt;getMBeansFromURL&lt;/code&gt;执行的远程jar加载&lt;/li&gt;
@@ -373,7 +373,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;启动命令是:&lt;code&gt;java -cp . target.JMXTarget 20099&lt;/code&gt;。我们跑起来，然后去连接看看。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JMX/JMX16.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX16.png&#34;
 	
 	
 	
@@ -537,7 +537,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &lt;/div&gt;&lt;p&gt;这个是利用&lt;code&gt;StandardMBean&lt;/code&gt;去执行的，大致流程还是很好理解的，需要注意的几个点就是恶意字节码需要继承&lt;code&gt;AbstractTranslet&lt;/code&gt;，然后里面写啥就都可以了，打内存马，打命令执行，都很方便，我们这里执行一下看看吧。
 执行命令：&lt;code&gt;java -cp . exploit.StandardMBeanExploit &amp;lt;host&amp;gt; &amp;lt;port&amp;gt; &amp;lt;transletClassFile&amp;gt;&lt;/code&gt;
 这里记得改一下路径什么的
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JMX/JMX17.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX17.png&#34;
 	
 	
 	
@@ -548,7 +548,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 我这里改了路径，直接在对应的目录里面执行会报错，因为我前面一开始AI编译给路径写死了，然后我又懒狗，懒得改了，实际上操作都在一个目录就行，就没这些破事了，跟之前的MLet一样的操作就好。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JMX/JMX18.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX18.png&#34;
 	
 	
 	
@@ -769,7 +769,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;也是执行一下看看效果吧。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JMX/JMX19.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX19.png&#34;
 	
 	
 	
@@ -865,7 +865,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &lt;li&gt;Hyper-V/WinNAT会占用到9999端口，修改为19999端口使用&lt;/li&gt;
 &lt;li&gt;jar包打包也有错误，也是因为Evil.java写了package的问题，建议需要打包的java文件，不要写到软件包中。
 因此我们重构一下整体环境。找一个临时文件夹，安放恶意代码文件。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM3.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX3.png&#34;
 	
 	
 	
@@ -877,7 +877,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;安放好这边的文件后，我们去那边修改好端口并启动对应的文件。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM4.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX4.png&#34;
 	
 	
 	
@@ -888,7 +888,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 就可以看到文件都执行成功了，现在我们来验收一下执行效果。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM5.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX5.png&#34;
 	
 	
 	
@@ -960,7 +960,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM6.png&#34;
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX6.png&#34;
 	
 	
 	
@@ -1028,7 +1028,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &lt;/div&gt;&lt;p&gt;然后本地打就好了，也可以去调试一下，IDEA的话自己写个启动类和下好断点就行，还是前面的，比较简单就不下断点了，主要是怎么打的。&lt;/p&gt;
 &lt;h2 id=&#34;命令执行&#34;&gt;命令执行
 &lt;/h2&gt;&lt;p&gt;我们先来打命令执行的方法，编写恶意载荷出来，用的项目里面的文件打包出来的。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM7.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX7.png&#34;
 	
 	
 	
@@ -1039,7 +1039,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 挂好http服务，去靶场里面执行一下。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM8.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX8.png&#34;
 	
 	
 	
@@ -1050,7 +1050,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 先创建出来MLet，需要满足的参数是&lt;code&gt;Keys为type=MLet&lt;/code&gt;，和&lt;code&gt;Java Class为MLet的全类名&lt;/code&gt;，然后就可以成功创建，创建出来之后去到外面可以看到我们新建出来的MBean。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM9.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX9.png&#34;
 	
 	
 	
@@ -1061,7 +1061,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 找到对应的接口方法，设置好参数去进行调用就好了。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM10.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX10.png&#34;
 	
 	
 	
@@ -1072,7 +1072,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 设置好参数之后我们就可以看到web这边出现了两次访问，很明显第一次是mlet的访问，第二次则是jar的远程加载，然后我们就可以去看看外部的情况，看看能否调用。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM11.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX11.png&#34;
 	
 	
 	
@@ -1084,7 +1084,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &gt;
 可以看到我们这里就有我们自定义的方法了，直接找命令执行就好了。
 然后发现，就尬住了，因为这个JDMK HtmlAdaptor 的 Web 表单只支持简单基础类型，不支持方法参数里的数组，所以我们这个命令执行和uploadFile方法里面都有数组，都用不了，这谁绷得住啊，所以还是自己编写一个出来吧。这里用前面那个重新打一遍其实就OK了
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM12.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX12.png&#34;
 	
 	
 	
@@ -1190,7 +1190,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;然后就是打包测试了。(这里的init会报错，代码没调好，但是先处理环境问题的时候，AI一起处理掉了)
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM13.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX13.png&#34;
 	
 	
 	
@@ -1201,7 +1201,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 然后就发现，卡了，这个都没Tomcat，我在这注入Listener的内存马，魔了真是，真是给人气笑了呢，换一下环境，开个Tomcat，挂着前面的服务。(我这里让AI跑的，实际上JVM跟内存马就已经区别不大了，这里只是跟源代码不一样的Tomcat情况，可打内存马)
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM14.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX14.png&#34;
 	
 	
 	
@@ -1212,7 +1212,7 @@ jconsole没什么问题啊，然后我们用poc测试一下。&lt;/p&gt;
 	
 &gt;
 然后我们去链接一下。
-&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JXM15.png&#34;
+&lt;img src=&#34;https://xxxxctfer.github.io/images/Java/JXM/JMX15.png&#34;
 	
 	
 	
